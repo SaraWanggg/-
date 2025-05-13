@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>医疗机器人助手</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-gray-100">
+    <div class="container mx-auto px-4 py-8">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-blue-600 mb-4">医疗机器人助手</h1>
+            <p class="text-gray-600">智能交互，温暖陪伴</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- 视频区域 -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-semibold mb-4">视频交互</h2>
+                <div class="relative">
+                    <video id="video" class="w-full rounded-lg" autoplay></video>
+                    <canvas id="canvas" class="absolute top-0 left-0 w-full h-full"></canvas>
+                </div>
+                <div class="mt-4 grid grid-cols-2 gap-4">
+                    <div class="flex items-center space-x-2">
+                        <button id="gestureBtn" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition">
+                            手势识别
+                        </button>
+                        <span id="gestureStatus" class="text-sm text-gray-600">已关闭</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button id="emotionBtn" class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition">
+                            情感分析
+                        </button>
+                        <span id="emotionStatus" class="text-sm text-gray-600">已关闭</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 交互反馈区域 -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-semibold mb-4">交互反馈</h2>
+                <div id="feedback" class="h-64 overflow-y-auto p-4 bg-gray-50 rounded-lg space-y-2">
+                    <div class="text-gray-500 text-center">等待交互...</div>
+                </div>
+                
+                <!-- 语音交互区域 -->
+                <div class="mt-6">
+                    <h3 class="text-xl font-semibold mb-4">语音交互</h3>
+                    <div class="flex items-center space-x-4">
+                        <button id="voiceBtn" class="bg-purple-500 text-white px-4 py-2 rounded-lg hover:bg-purple-600 transition">
+                            语音识别
+                        </button>
+                        <span id="voiceStatus" class="text-sm text-gray-600">已关闭</span>
+                    </div>
+                    <div class="mt-4 flex items-center space-x-4">
+                        <button id="recordBtn" class="bg-green-500 text-white px-6 py-2 rounded-lg hover:bg-green-600 transition flex items-center" disabled>
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
+                            </svg>
+                            开始录音
+                        </button>
+                        <div id="recordingStatus" class="text-sm text-gray-600">就绪</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 状态指示器 -->
+        <div class="mt-8 bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-2xl font-semibold mb-4">系统状态</h2>
+            <div class="grid grid-cols-3 gap-4">
+                <div class="text-center p-4 bg-blue-100 rounded-lg">
+                    <div class="text-lg font-medium text-blue-800">手势识别</div>
+                    <div id="gestureStatusIndicator" class="text-sm text-blue-600">未启动</div>
+                </div>
+                <div class="text-center p-4 bg-green-100 rounded-lg">
+                    <div class="text-lg font-medium text-green-800">情感分析</div>
+                    <div id="emotionStatusIndicator" class="text-sm text-green-600">未启动</div>
+                </div>
+                <div class="text-center p-4 bg-purple-100 rounded-lg">
+                    <div class="text-lg font-medium text-purple-800">语音识别</div>
+                    <div id="voiceStatusIndicator" class="text-sm text-purple-600">未启动</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html> 
